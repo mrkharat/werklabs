@@ -3,6 +3,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-app.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore.js";
 import { getAuth } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-app-check.js";
 
 export const firebaseConfig = {
   apiKey: "AIzaSyB0YAe2zXoGYaU5yjoMEIe-FAXd0g7PmH8",
@@ -14,5 +15,13 @@ export const firebaseConfig = {
 };
 
 export const app = initializeApp(firebaseConfig);
+
+// App Check with Google Fraud Defense (reCAPTCHA Enterprise) helps block spam and automated abuse.
+// The site key is public by design.
+initializeAppCheck(app, {
+  provider: new ReCaptchaEnterpriseProvider("6LebmDYuAAAAAPOl8QDGhA_Ol-j5x9awotyavnQ4"),
+  isTokenAutoRefreshEnabled: true
+});
+
 export const db = getFirestore(app);
 export const auth = getAuth(app);
