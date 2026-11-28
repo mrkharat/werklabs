@@ -133,3 +133,43 @@ if (ideaModal) {
   // Deep link: /#share-idea opens the form straight away.
   if (location.hash === "#share-idea") openIdea();
 }
+
+// WerkBook screen carousel: auto-advances every 3.5 s, pauses on hover or keyboard focus,
+// and jumps to a screen when its dot is clicked. Auto-advance is off for reduced-motion users.
+const carousel = document.querySelector("[data-carousel]");
+if (carousel) {
+  const slides = carousel.querySelectorAll(".slide");
+  const dots = carousel.querySelectorAll(".dots button");
+  const caption = carousel.querySelector(".dots-caption");
+  const captions = Array.from(slides, (s) => s.getAttribute("aria-label").replace(/^\d of \d: /, ""));
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let index = 0;
+  let paused = false;
+  let timer = null;
+
+  function show(next) {
+    index = (next + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      slide.classList.toggle("active", i === index);
+      slide.setAttribute("aria-hidden", i === index ? "false" : "true");
+    });
+    dots.forEach((dot, i) => {
+      dot.classList.toggle("active", i === index);
+      dot.setAttribute("aria-current", i === index ? "true" : "false");
+    });
+    caption.textContent = captions[index];
+  }
+
+  function tick() {
+    if (!paused) show(index + 1);
+  }
+
+  dots.forEach((dot, i) => dot.addEventListener("click", () => show(i)));
+  carousel.addEventListener("mouseenter", () => { paused = true; });
+  carousel.addEventListener("mouseleave", () => { paused = false; });
+  carousel.addEventListener("focusin", () => { paused = true; });
+  carousel.addEventListener("focusout", () => { paused = false; });
+
+  show(0);
+  if (!reduceMotion) timer = setInterval(tick, 3500);
+}
