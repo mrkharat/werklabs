@@ -33,15 +33,17 @@ service cloud.firestore {
         && request.resource.data.status in ['new', 'shortlisted', 'planned'];
     }
 
-    // Anonymous page views and link clicks. Public may create; only the admin may read.
+    // Anonymous page views and link clicks. Each event is one new document, written once.
+    // Public may create only well-formed events; nobody may update them; only the admin may read or delete.
     match /analytics/{id} {
       allow create: if request.resource.data.keys().hasOnly(['type', 'target', 'path', 'createdAt'])
         && request.resource.data.keys().hasAll(['type', 'target', 'path', 'createdAt'])
         && request.resource.data.type in ['pageview', 'click']
-        && request.resource.data.target is string
-        && request.resource.data.target.size() <= 50
+        && ((request.resource.data.type == 'pageview' && request.resource.data.target == '')
+            || (request.resource.data.type == 'click' && request.resource.data.target in ['werkbook', 'whatsapp']))
         && request.resource.data.path is string
-        && request.resource.data.path.size() <= 200
+        && request.resource.data.path.size() > 0 && request.resource.data.path.size() <= 200
+        && request.resource.data.path.matches('^/[A-Za-z0-9_./-]*$')
         && request.resource.data.createdAt == request.time;
 
       allow read, delete: if isAdmin();

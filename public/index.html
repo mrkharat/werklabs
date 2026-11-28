@@ -5,6 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WerkLabs | Simple Apps for Everyday Indian Businesses</title>
 <meta name="description" content="WerkLabs Technologies is an Udyam Registered MSME studio building simple, affordable, mobile-first apps for everyday Indian businesses. Home of WerkBook, the digital record book for garages.">
+<link rel="canonical" href="https://werklabs.web.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WerkLabs Technologies">
+<meta property="og:title" content="WerkLabs | Simple Apps for Everyday Indian Businesses">
+<meta property="og:description" content="Simple, affordable, mobile-first apps for everyday Indian businesses. Home of WerkBook, the digital record book for garages.">
+<meta property="og:url" content="https://werklabs.web.app/">
+<meta property="og:image" content="https://werklabs.web.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="WerkLabs Technologies: simple, affordable, mobile-first apps for everyday Indian businesses">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WerkLabs | Simple Apps for Everyday Indian Businesses">
+<meta name="twitter:description" content="Simple, affordable, mobile-first apps for everyday Indian businesses. Home of WerkBook, the digital record book for garages.">
+<meta name="twitter:image" content="https://werklabs.web.app/og-image.png">
 <style>
   /* 60-30-10 colour rule (Pantone-based)
      60%: Clear background   #FBFCFB  (white surfaces on top)
@@ -120,6 +135,12 @@
   .reveal { opacity: 0; transform: translateY(34px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
   .reveal.visible { opacity: 1; transform: translateY(0); }
   .d1 { transition-delay: .08s; } .d2 { transition-delay: .16s; } .d3 { transition-delay: .24s; } .d4 { transition-delay: .32s; }
+
+  /* "Built for Everyday Work" pill row (under the hero) */
+  .built-for { background: var(--clear); padding: 56px 0 0; text-align: center; }
+  .built-label { font-size: .9rem; color: var(--muted); margin-bottom: 14px; letter-spacing: .02em; }
+  .pill-row { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .pill-row li { font-size: .92rem; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--text); }
 
   /* Approach (60%: clear) */
   .approach { background: var(--clear); }
@@ -382,6 +403,19 @@
         <a href="#products" class="btn btn-green">Explore Products <span class="arrow">&rarr;</span></a>
         <a href="#share-idea" class="btn btn-outline" data-open-idea>Share Your Idea <span class="arrow">&rarr;</span></a>
       </div>
+    </div>
+  </div>
+
+  <div class="built-for">
+    <div class="wrap">
+      <p class="built-label">Built for Everyday Work</p>
+      <ul class="pill-row">
+        <li>Auto Garages</li>
+        <li>Retail Shops</li>
+        <li>Clinics</li>
+        <li>Salons</li>
+        <li>Service Technicians</li>
+      </ul>
     </div>
   </div>
 

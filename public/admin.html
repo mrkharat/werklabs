@@ -49,6 +49,10 @@
   a { color: var(--green); }
   select { font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--white); color: var(--text); }
   .badge { display: inline-block; font-size: .8rem; padding: 2px 10px; border-radius: 999px; background: var(--green-soft); color: var(--green); }
+  .tool-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn-danger { color: #8a2a1f; border-color: #e8c4bd; background: #fdf3f1; }
+  .btn-danger:hover { background: #8a2a1f; color: #fff; border-color: #8a2a1f; }
+  .btn-small { padding: 7px 12px; font-size: .85rem; }
 </style>
 </head>
 <body>
@@ -91,7 +95,10 @@
 
       <div class="toolbar">
         <h2>Ideas submitted</h2>
-        <button class="btn" id="refresh" type="button">Refresh</button>
+        <div class="tool-btns">
+          <button class="btn" id="export-csv" type="button">Export CSV</button>
+          <button class="btn" id="refresh" type="button">Refresh</button>
+        </div>
       </div>
       <p class="msg" id="dash-msg"></p>
       <div class="table-wrap">
@@ -104,6 +111,7 @@
               <th>Business / Trade</th>
               <th>Workflow to simplify</th>
               <th>Status</th>
+              <th>Actions</th>
             </tr>
           </thead>
           <tbody id="rows"></tbody>
@@ -120,7 +128,7 @@
     GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
   } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js";
   import {
-    collection, query, where, orderBy, limit, getDocs, getCountFromServer, doc, updateDoc
+    collection, query, where, orderBy, limit, getDocs, getCountFromServer, doc, updateDoc, deleteDoc
   } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore.js";
 
   const ADMIN_EMAIL = "mrkharat@gmail.com";
@@ -189,7 +197,7 @@
     if (snap.empty) {
       const tr = document.createElement("tr");
       const td = cell("No ideas submitted yet.");
-      td.colSpan = 6;
+      td.colSpan = 7;
       td.style.color = "#55605b";
       tr.appendChild(td);
       rows.appendChild(tr);
@@ -230,9 +238,74 @@
       statusTd.appendChild(select);
       tr.appendChild(statusTd);
 
+      const actionTd = document.createElement("td");
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "btn btn-danger btn-small";
+      delBtn.textContent = "Delete";
+      delBtn.addEventListener("click", () => deleteSubmission(d.id, s.name || "this submission", tr, delBtn));
+      actionTd.appendChild(delBtn);
+      tr.appendChild(actionTd);
+
       rows.appendChild(tr);
     });
     $("dash-msg").textContent = snap.size + " submission(s) loaded.";
+  }
+
+  async function deleteSubmission(id, name, row, button) {
+    if (!window.confirm('Delete the submission from "' + name + '"? This cannot be undone.')) return;
+    button.disabled = true;
+    try {
+      await deleteDoc(doc(db, "submissions", id));
+      row.remove();
+      $("dash-msg").classList.remove("error");
+      $("dash-msg").textContent = "Submission deleted.";
+      await loadStats();
+    } catch (err) {
+      button.disabled = false;
+      $("dash-msg").classList.add("error");
+      $("dash-msg").textContent = "Could not delete: " + err.message;
+    }
+  }
+
+  // Protect against spreadsheet formula injection: neutralise cells that start with = + - @ or a tab/CR.
+  function csvCell(value) {
+    let text = value == null ? "" : String(value);
+    if (/^[=+\-@\t\r]/.test(text)) text = "'" + text;
+    return '"' + text.replace(/"/g, '""') + '"';
+  }
+
+  async function exportCsv() {
+    const button = $("export-csv");
+    button.disabled = true;
+    $("dash-msg").classList.remove("error");
+    $("dash-msg").textContent = "Preparing export...";
+    try {
+      const snap = await getDocs(query(collection(db, "submissions"), orderBy("createdAt", "desc")));
+      const header = ["Received", "Name", "Phone", "Business", "Workflow", "Status", "ID"];
+      const lines = [header.map(csvCell).join(",")];
+      snap.forEach((d) => {
+        const s = d.data();
+        const received = s.createdAt && s.createdAt.toDate ? s.createdAt.toDate().toISOString() : "";
+        lines.push([received, s.name, s.phone, s.business, s.workflow, s.status, d.id].map(csvCell).join(","));
+      });
+      // BOM so Excel reads UTF-8 (including Devanagari and ₹) correctly.
+      const blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "werklabs-submissions-" + new Date().toISOString().slice(0, 10) + ".csv";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      $("dash-msg").textContent = snap.size + " submission(s) exported.";
+    } catch (err) {
+      $("dash-msg").classList.add("error");
+      $("dash-msg").textContent = "Export failed: " + err.message;
+    } finally {
+      button.disabled = false;
+    }
   }
 
   async function loadDashboard() {
@@ -259,6 +332,7 @@
   $("sign-out").addEventListener("click", () => signOut(auth));
   $("denied-sign-out").addEventListener("click", () => signOut(auth));
   $("refresh").addEventListener("click", loadDashboard);
+  $("export-csv").addEventListener("click", exportCsv);
 
   onAuthStateChanged(auth, (user) => {
     if (!user) {
