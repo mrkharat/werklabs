@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>WerkLabs Admin</title>
+<style>
+  :root {
+    --clear: #fbfcfb; --white: #ffffff; --black: #101010; --green: #1e4d3b; --green-soft: #e7efeb;
+    --text: #101010; --muted: #55605b; --line: #e3e8e5; --radius: 16px;
+    color-scheme: light;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; font-weight: 400; background: var(--clear); color: var(--text); line-height: 1.5; min-height: 100vh; }
+  h1, h2, h3, strong, b, th, button, select { font-weight: 400; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  header { background: var(--black); color: #fff; padding: 18px 0; }
+  header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .logo { font-size: 1.2rem; }
+  .logo i { font-style: normal; color: #6fa58c; }
+  .who { color: #c7cfcb; font-size: .92rem; display: flex; gap: 14px; align-items: center; }
+  main { padding: 32px 0 64px; }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 10px; border: 1px solid var(--line); background: var(--white); color: var(--text); cursor: pointer; font: inherit; font-size: .95rem; }
+  .btn-green { background: var(--green); color: #fff; border-color: var(--green); }
+  .btn-dark { background: transparent; color: #fff; border-color: rgba(255,255,255,.35); }
+  .btn:disabled { opacity: .6; cursor: default; }
+  .panel { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+  .center { text-align: center; padding: 64px 20px; }
+  .center p { color: var(--muted); margin: 12px 0 24px; }
+  .hidden { display: none !important; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-bottom: 24px; }
+  @media (max-width: 760px) { .cards { grid-template-columns: 1fr; } }
+  .card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+  .card .k { color: var(--muted); font-size: .9rem; }
+  .card .v { font-size: 2.2rem; color: var(--green); margin-top: 6px; }
+
+  .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .toolbar h2 { font-size: 1.3rem; }
+  .msg { font-size: .92rem; color: var(--muted); min-height: 1.4em; }
+  .msg.error { color: #8a4b1f; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; min-width: 880px; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); background: #f5f8f6; font-size: .85rem; }
+  tr:last-child td { border-bottom: 0; }
+  td.workflow { max-width: 320px; white-space: pre-wrap; word-break: break-word; }
+  a { color: var(--green); }
+  select { font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--white); color: var(--text); }
+  .badge { display: inline-block; font-size: .8rem; padding: 2px 10px; border-radius: 999px; background: var(--green-soft); color: var(--green); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="logo">Werk<i>Labs</i> Admin</span>
+    <div class="who hidden" id="who">
+      <span id="who-email"></span>
+      <button class="btn btn-dark" id="sign-out" type="button">Sign out</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <!-- Signed-out state -->
+    <section id="view-login" class="panel center hidden">
+      <h2>Admin sign in</h2>
+      <p>Sign in with the Google account authorised for WerkLabs admin.</p>
+      <button class="btn btn-green" id="sign-in" type="button">Sign in with Google</button>
+      <p class="msg" id="login-msg"></p>
+    </section>
+
+    <!-- Signed in, not authorised -->
+    <section id="view-denied" class="panel center hidden">
+      <h2>Access denied</h2>
+      <p>This account is not authorised to view the WerkLabs admin dashboard.</p>
+      <button class="btn" id="denied-sign-out" type="button">Sign out</button>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="view-dashboard" class="hidden">
+      <div class="cards">
+        <div class="card"><div class="k">Total Visits</div><div class="v" id="stat-visits">&ndash;</div></div>
+        <div class="card"><div class="k">WerkBook Link Clicks</div><div class="v" id="stat-clicks">&ndash;</div></div>
+        <div class="card"><div class="k">Total Ideas Submitted</div><div class="v" id="stat-ideas">&ndash;</div></div>
+      </div>
+
+      <div class="toolbar">
+        <h2>Ideas submitted</h2>
+        <button class="btn" id="refresh" type="button">Refresh</button>
+      </div>
+      <p class="msg" id="dash-msg"></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Received</th>
+              <th>Name</th>
+              <th>Phone / WhatsApp</th>
+              <th>Business / Trade</th>
+              <th>Workflow to simplify</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script type="module">
+  import { auth, db } from "/js/firebase.js";
+  import {
+    GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js";
+  import {
+    collection, query, where, orderBy, limit, getDocs, getCountFromServer, doc, updateDoc
+  } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore.js";
+
+  const ADMIN_EMAIL = "mrkharat@gmail.com";
+  const STATUSES = ["new", "shortlisted", "planned"];
+  const LABELS = { new: "New", shortlisted: "Shortlisted", planned: "Planned" };
+
+  const $ = (id) => document.getElementById(id);
+  const show = (id) => {
+    ["view-login", "view-denied", "view-dashboard"].forEach((v) => $(v).classList.toggle("hidden", v !== id));
+  };
+
+  function isAdmin(user) {
+    return !!user && user.email === ADMIN_EMAIL && user.emailVerified === true;
+  }
+
+  function formatDate(ts) {
+    if (!ts || !ts.toDate) return "Just now";
+    return ts.toDate().toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  }
+
+  function whatsappLink(phone) {
+    let digits = phone.replace(/\D/g, "");
+    if (digits.length === 10) digits = "91" + digits;
+    return "https://wa.me/" + digits;
+  }
+
+  function cell(text) {
+    const td = document.createElement("td");
+    td.textContent = text;
+    return td;
+  }
+
+  async function loadStats() {
+    const visitsQ = query(collection(db, "analytics"), where("type", "==", "pageview"));
+    const clicksQ = query(collection(db, "analytics"), where("type", "==", "click"), where("target", "==", "werkbook"));
+    const ideasQ = collection(db, "submissions");
+    const [visits, clicks, ideas] = await Promise.all([
+      getCountFromServer(visitsQ), getCountFromServer(clicksQ), getCountFromServer(ideasQ)
+    ]);
+    $("stat-visits").textContent = visits.data().count;
+    $("stat-clicks").textContent = clicks.data().count;
+    $("stat-ideas").textContent = ideas.data().count;
+  }
+
+  async function updateStatus(id, status, select) {
+    select.disabled = true;
+    $("dash-msg").textContent = "";
+    $("dash-msg").classList.remove("error");
+    try {
+      await updateDoc(doc(db, "submissions", id), { status });
+      $("dash-msg").textContent = "Status updated.";
+    } catch (err) {
+      $("dash-msg").textContent = "Could not update status: " + err.message;
+      $("dash-msg").classList.add("error");
+    } finally {
+      select.disabled = false;
+    }
+  }
+
+  async function loadSubmissions() {
+    const rows = $("rows");
+    rows.textContent = "";
+    $("dash-msg").textContent = "Loading...";
+    $("dash-msg").classList.remove("error");
+    const snap = await getDocs(query(collection(db, "submissions"), orderBy("createdAt", "desc"), limit(500)));
+    if (snap.empty) {
+      const tr = document.createElement("tr");
+      const td = cell("No ideas submitted yet.");
+      td.colSpan = 6;
+      td.style.color = "#55605b";
+      tr.appendChild(td);
+      rows.appendChild(tr);
+      $("dash-msg").textContent = "";
+      return;
+    }
+    snap.forEach((d) => {
+      const s = d.data();
+      const tr = document.createElement("tr");
+      tr.appendChild(cell(formatDate(s.createdAt)));
+      tr.appendChild(cell(s.name || ""));
+
+      const phoneTd = document.createElement("td");
+      const link = document.createElement("a");
+      link.href = whatsappLink(s.phone || "");
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = s.phone || "";
+      phoneTd.appendChild(link);
+      tr.appendChild(phoneTd);
+
+      tr.appendChild(cell(s.business || ""));
+
+      const wf = cell(s.workflow || "");
+      wf.className = "workflow";
+      tr.appendChild(wf);
+
+      const statusTd = document.createElement("td");
+      const select = document.createElement("select");
+      STATUSES.forEach((value) => {
+        const opt = document.createElement("option");
+        opt.value = value;
+        opt.textContent = LABELS[value];
+        if ((s.status || "new") === value) opt.selected = true;
+        select.appendChild(opt);
+      });
+      select.addEventListener("change", () => updateStatus(d.id, select.value, select));
+      statusTd.appendChild(select);
+      tr.appendChild(statusTd);
+
+      rows.appendChild(tr);
+    });
+    $("dash-msg").textContent = snap.size + " submission(s) loaded.";
+  }
+
+  async function loadDashboard() {
+    try {
+      await loadStats();
+      await loadSubmissions();
+    } catch (err) {
+      $("dash-msg").textContent = "Could not load data: " + err.message;
+      $("dash-msg").classList.add("error");
+    }
+  }
+
+  $("sign-in").addEventListener("click", async () => {
+    $("login-msg").textContent = "";
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ login_hint: ADMIN_EMAIL });
+    try {
+      await signInWithPopup(auth, provider);
+    } catch (err) {
+      $("login-msg").textContent = "Sign-in failed: " + err.message;
+    }
+  });
+
+  $("sign-out").addEventListener("click", () => signOut(auth));
+  $("denied-sign-out").addEventListener("click", () => signOut(auth));
+  $("refresh").addEventListener("click", loadDashboard);
+
+  onAuthStateChanged(auth, (user) => {
+    if (!user) {
+      $("who").classList.add("hidden");
+      show("view-login");
+      return;
+    }
+    $("who").classList.remove("hidden");
+    $("who-email").textContent = user.email || "";
+    if (isAdmin(user)) {
+      show("view-dashboard");
+      loadDashboard();
+    } else {
+      show("view-denied");
+    }
+  });
+</script>
+
+</body>
+</html>

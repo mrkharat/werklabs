@@ -1,0 +1,52 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Only the signed-in, verified admin can read or manage data.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'mrkharat@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    // Public visitors may submit ideas. Fields and sizes are strictly checked.
+    match /submissions/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['name', 'phone', 'business', 'workflow', 'status', 'createdAt'])
+        && request.resource.data.keys().hasAll(['name', 'phone', 'business', 'workflow', 'status', 'createdAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 100
+        && request.resource.data.phone is string
+        && request.resource.data.phone.matches('^[+0-9 ]{10,20}$')
+        && request.resource.data.business is string
+        && request.resource.data.business.size() > 0 && request.resource.data.business.size() <= 100
+        && request.resource.data.workflow is string
+        && request.resource.data.workflow.size() > 0 && request.resource.data.workflow.size() <= 1000
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt == request.time;
+
+      allow read, delete: if isAdmin();
+
+      // Admin may only change the status field, to one of the allowed values.
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['new', 'shortlisted', 'planned'];
+    }
+
+    // Anonymous page views and link clicks. Public may create; only the admin may read.
+    match /analytics/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['type', 'target', 'path', 'createdAt'])
+        && request.resource.data.keys().hasAll(['type', 'target', 'path', 'createdAt'])
+        && request.resource.data.type in ['pageview', 'click']
+        && request.resource.data.target is string
+        && request.resource.data.target.size() <= 50
+        && request.resource.data.path is string
+        && request.resource.data.path.size() <= 200
+        && request.resource.data.createdAt == request.time;
+
+      allow read, delete: if isAdmin();
+    }
+
+    // Everything else is denied by default.
+  }
+}

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WerkLabs | Problem-Solving Software</title>
-<meta name="description" content="WerkLabs Technologies is an Udyam-registered Indian startup that identifies everyday operational problems and builds simple, affordable, mobile-first apps for businesses. Home of WerkBook, the digital record book for garages.">
+<title>WerkLabs | Simple Apps for Everyday Indian Businesses</title>
+<meta name="description" content="WerkLabs Technologies is an Udyam Registered Indian studio building simple, affordable, mobile-first apps for everyday businesses. Home of WerkBook, the digital record book for garages.">
 <style>
   /* 60-30-10 colour rule (Pantone-based)
      60%: Clear background   #FBFCFB  (white surfaces on top)
@@ -51,6 +51,7 @@
     transition: transform .25s ease, background .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease;
   }
   .btn:hover { transform: translateY(-2px); }
+  .btn:disabled { opacity: .6; cursor: default; transform: none; }
   .btn-green { background: var(--green); color: #fff; box-shadow: 0 14px 28px -14px rgba(30,77,59,.8); }
   .btn-green:hover { background: #163a2d; }
   .btn-outline { border: 1px solid rgba(255,255,255,.35); color: #fff; background: transparent; }
@@ -129,14 +130,14 @@
   .step h3 { margin-bottom: 10px; }
   .step p { color: var(--muted); font-size: .97rem; }
 
-  /* WerkBook (60%: clear) */
+  /* Products (60%: clear) */
   .werkbook { background: var(--clear); border-top: 1px solid var(--line); }
-  .wb-hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: center; margin-bottom: 110px; }
+  .wb-hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: center; margin-bottom: 96px; }
   @media (max-width: 900px) { .wb-hero { grid-template-columns: 1fr; gap: 48px; } }
   .wb-hero h2 { margin-bottom: 20px; }
   .wb-hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 16px; }
   .wb-badges { display: flex; gap: 10px; flex-wrap: wrap; margin: 24px 0 32px; }
-  .badge { font-size: .92rem; padding: 7px 14px; border-radius: 999px; background: var(--green-soft); color: var(--green); }
+  .badge { font-size: .92rem; padding: 7px 14px; border-radius: 999px; background: var(--green-soft); color: var(--green); display: inline-block; }
   .wb-actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
   .device { background: var(--black); border-radius: 28px; padding: 28px; box-shadow: 0 40px 70px -30px rgba(16,16,16,.55); }
@@ -152,24 +153,6 @@
   .screen .actions .yes { background: var(--green); color: #fff; }
   .screen .actions .no { border: 1px solid var(--line); }
 
-  .problems-head { margin-bottom: 36px; max-width: 720px; }
-  .problems-head h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
-  .problems { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 22px; }
-  @media (max-width: 760px) { .problems { grid-template-columns: 1fr; } }
-  .problem {
-    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px;
-    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
-  }
-  .problem:hover { transform: translateY(-5px); box-shadow: 0 24px 40px -24px rgba(16,16,16,.28); border-color: var(--green); }
-  .problem .ico {
-    width: 48px; height: 48px; border-radius: 14px; background: var(--green-soft); color: var(--green);
-    display: grid; place-items: center; margin-bottom: 22px;
-  }
-  .problem .ico svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .problem .issue { font-size: .82rem; color: #8a4b1f; background: #fdf1e7; display: inline-block; padding: 3px 10px; border-radius: 999px; margin-bottom: 12px; }
-  .problem h3 { margin-bottom: 10px; }
-  .problem .fix { color: var(--muted); font-size: .97rem; }
-  .problem .fix b { color: var(--green); font-weight: 400; }
   .next-app {
     display: flex; gap: 24px; align-items: flex-start; max-width: 760px; background: var(--white);
     border: 1px dashed var(--green); border-radius: var(--radius); padding: 36px;
@@ -215,10 +198,37 @@
   .li-icon svg { width: 22px; height: 22px; fill: currentColor; }
   .li-icon:hover { transform: translateY(-3px); background: var(--green-soft); }
 
-  /* Get in Touch (30%: black) */
+  /* Share your idea + Get in Touch (30%: black) */
   .contact { background: var(--black); color: #fff; }
   .contact .eyebrow-tag { color: #9cc3b1; }
   .contact .lead { color: #b9c4bf; }
+
+  .idea-form {
+    background: var(--black-2); border: 1px solid rgba(255,255,255,.1); border-radius: 22px;
+    padding: 40px; margin-bottom: 72px; max-width: 880px;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 22px; }
+  @media (max-width: 680px) { .form-grid { grid-template-columns: 1fr; } .idea-form { padding: 26px; } }
+  .form-grid .full { grid-column: 1 / -1; }
+  .idea-form label { display: block; font-size: .92rem; color: #c7cfcb; margin-bottom: 8px; }
+  .idea-form .req { color: #6fa58c; }
+  .idea-form input, .idea-form textarea {
+    width: 100%; font: inherit; font-size: 1rem; color: #fff; background: #161615;
+    border: 1px solid rgba(255,255,255,.16); border-radius: 12px; padding: 14px 16px; outline: none;
+    transition: border-color .2s, background .2s;
+  }
+  .idea-form input::placeholder, .idea-form textarea::placeholder { color: #7d8a84; }
+  .idea-form input:focus, .idea-form textarea:focus { border-color: #6fa58c; background: #1b1b1a; }
+  .idea-form textarea { min-height: 120px; resize: vertical; }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .consent { display: flex; gap: 12px; align-items: flex-start; font-size: .92rem; color: #b9c4bf; }
+  .consent input { margin-top: 5px; width: 18px; height: 18px; flex: 0 0 18px; accent-color: #6fa58c; }
+  .link-btn { background: none; border: 0; padding: 0; font: inherit; color: #9cc3b1; text-decoration: underline; cursor: pointer; }
+  .form-foot { margin-top: 26px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  #idea-status { font-size: .95rem; color: #b9c4bf; min-height: 1.4em; }
+  #idea-status[data-state="ok"] { color: #9cc3b1; }
+  #idea-status[data-state="error"] { color: #f0b48a; }
+
   .contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 22px; }
   @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
   .c-card {
@@ -312,16 +322,16 @@
     <div class="grid-bg"></div>
     <div class="glow"></div>
     <div class="wrap">
-      <span class="eyebrow-tag">WerkLabs Technologies</span>
+      <span class="eyebrow-tag">WerkLabs Technologies · Udyam Registered Startup · Founded 2026</span>
       <h1>
-        <span class="line">We Notice the Everyday Problems.</span>
-        <span class="line"><span class="accent">We Build the Technology</span></span>
-        <span class="line">That Solves Them.</span>
+        <span class="line">Simple Tools for Everyday Work.</span>
+        <span class="line"><span class="accent">Built for Indian Businesses.</span></span>
+        <span class="line">Affordable and Mobile-First.</span>
       </h1>
-      <p class="lead">WerkLabs Technologies is an Udyam-registered Indian startup. We identify everyday operational problems across different trades and build easy-to-use, low-cost software tools to solve them, starting with WerkBook, with more apps to follow.</p>
+      <p class="lead">WerkLabs is a studio building simple, affordable, mobile-first apps for everyday Indian businesses. We start with WerkBook, with more apps ahead.</p>
       <div class="hero-actions">
         <a href="#products" class="btn btn-green">Explore Products <span class="arrow">&rarr;</span></a>
-        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+        <a href="#idea" class="btn btn-outline">Share Your Idea</a>
       </div>
       <div class="hero-stats">
         <div class="stat"><strong>2026</strong><span>Founded</span></div>
@@ -335,29 +345,29 @@
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow-tag">Our Approach</span>
-        <h2>We Watch Daily Problems Closely, Then Solve Them With Technology.</h2>
-        <p class="lead">Useful software starts with an ordinary frustration: a repeated phone call, a lost record, a delayed approval. We look for these patterns in everyday work and build focused tools to remove them.</p>
+        <h2>Every Useful App Starts With Everyday Work.</h2>
+        <p class="lead">We learn from the people doing the work, turn their goals into clear outcomes, and build focused, affordable tools that fit into their day.</p>
       </div>
       <div class="steps">
         <div class="step reveal d1">
           <div class="letter">E</div>
           <h3>Explore</h3>
-          <p>Spend time with the people doing the work and notice the issues they repeat every day.</p>
+          <p>Spend time with the people doing everyday work and learn what they want to make easier.</p>
         </div>
         <div class="step reveal d2">
-          <div class="letter">M</div>
-          <h3>Map the Problem</h3>
-          <p>Narrow each issue to a clear, specific problem with a root cause we can measure.</p>
+          <div class="letter">D</div>
+          <h3>Define the Outcome</h3>
+          <p>Turn each request into a clear result, such as saving an hour a day or getting paid faster.</p>
         </div>
         <div class="step reveal d3">
-          <div class="letter">S</div>
-          <h3>Solve With Technology</h3>
-          <p>Design the simplest technology that solves the root cause, then test it with real users early.</p>
+          <div class="letter">B</div>
+          <h3>Build the Simplest Fix</h3>
+          <p>Design the simplest, most affordable app that delivers that result, then test it with real users early.</p>
         </div>
         <div class="step reveal d4">
           <div class="letter">I</div>
           <h3>Improve Continuously</h3>
-          <p>Track results, listen to feedback, and keep refining until the problem is genuinely gone.</p>
+          <p>Listen to feedback, track results, and keep refining each app as businesses grow.</p>
         </div>
       </div>
     </div>
@@ -368,16 +378,16 @@
 
       <div class="wb-hero">
         <div class="reveal">
-          <span class="eyebrow-tag">Our First Live App</span>
+          <span class="eyebrow-tag">App 01</span>
           <h2>WerkBook — Record. Repair. Retain.</h2>
-          <p>WerkBook is the digital record book for your workshop. It solves the daily problems that cost garages time and money, from lost paper job cards to unpaid parts and missed service reminders.</p>
+          <p>WerkBook is a simple, mobile-first digital record book for garages and workshops. Keep job cards, vehicle history, reminders, stock and money in one place, from your phone.</p>
           <div class="wb-badges">
             <span class="badge">Profitable</span>
             <span class="badge">Digital</span>
             <span class="badge">Automated</span>
           </div>
           <div class="wb-actions">
-            <a href="https://werkbook.in" target="_blank" rel="noopener" class="btn btn-green">Visit werkbook.in <span class="arrow">&rarr;</span></a>
+            <a href="https://werkbook.in" target="_blank" rel="noopener" class="btn btn-green" data-track="werkbook">Visit werkbook.in <span class="arrow">&rarr;</span></a>
           </div>
         </div>
 
@@ -397,10 +407,10 @@
       <div class="next-app reveal">
         <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
         <div>
-          <span class="badge">Next App in Discovery</span>
-          <h3>What Everyday Work Problem Should We Solve Next?</h3>
-          <p>We are currently studying the next app we will build. If a daily task in your work wastes time, paper or money, tell us about it and we will consider it for what we build next.</p>
-          <a href="#contact" class="btn btn-outline-dark">Tell Us the Problem <span class="arrow">&rarr;</span></a>
+          <span class="badge">App 02</span>
+          <h3>Next in Discovery</h3>
+          <p>We choose our next app based on the everyday work businesses ask us to simplify. Tell us what you do, and the task you wish was easier, and it may shape what we build next.</p>
+          <a href="#idea" class="btn btn-outline-dark">Share Your Idea <span class="arrow">&rarr;</span></a>
         </div>
       </div>
 
@@ -412,10 +422,10 @@
       <div class="reveal">
         <span class="eyebrow-tag">About</span>
         <h2>A Small Team With a Practical Mindset.</h2>
-        <p>WerkLabs is an Udyam-registered Indian startup building simple, affordable, mobile-first apps for everyday businesses, not just garages. We believe the best technology is the one that quietly removes a frustration from someone's day.</p>
-        <p>Our work starts on the ground, with the people who run into these problems every day, and ends with tools they can rely on.</p>
+        <p>WerkLabs is an Udyam Registered Indian startup building simple, affordable, mobile-first apps for everyday businesses, not just garages. We believe the best technology quietly makes someone's day easier.</p>
+        <p>Our work starts on the ground, with the people who do everyday work, and ends with tools they can rely on.</p>
         <div class="values">
-          <div class="value"><span class="mark"></span><div><h3>Start With the Problem</h3><p>We solve real issues, not imagined ones.</p></div></div>
+          <div class="value"><span class="mark"></span><div><h3>Start With Real Work</h3><p>We build for daily work as it happens, not imagined needs.</p></div></div>
           <div class="value"><span class="mark"></span><div><h3>Keep It Simple</h3><p>Tools should be easy to adopt on the first day.</p></div></div>
           <div class="value"><span class="mark"></span><div><h3>Protect People's Data</h3><p>We handle information with care and in line with Indian law.</p></div></div>
         </div>
@@ -424,7 +434,7 @@
         <div class="avatar">MK</div>
         <h3>Mayur Kharat</h3>
         <div class="role">Founder</div>
-        <p>Sustainability professional with over a decade of experience, bringing a systems-thinking approach to the problems we solve.</p>
+        <p>Sustainability professional with over a decade of experience, bringing a systems-thinking approach to the everyday work we simplify.</p>
         <a class="li-icon" href="https://www.linkedin.com/in/mrkharat25" target="_blank" rel="noopener" aria-label="LinkedIn profile of Mayur Kharat">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
         </a>
@@ -434,15 +444,53 @@
 
   <section id="contact" class="contact">
     <div class="wrap">
-      <div class="section-head reveal">
+
+      <div class="section-head reveal" id="idea">
+        <span class="eyebrow-tag">Share Your Idea</span>
+        <h2>What Everyday Work Should We Simplify Next?</h2>
+        <p class="lead">Tell us about the trade, business or task you want made simpler. We read every idea and would love to hear from you.</p>
+      </div>
+
+      <form class="idea-form reveal" id="idea-form" novalidate>
+        <div class="form-grid">
+          <div>
+            <label for="f-name">Name <span class="req">*</span></label>
+            <input id="f-name" name="name" type="text" maxlength="100" autocomplete="name" placeholder="Your name" required>
+          </div>
+          <div>
+            <label for="f-phone">Phone / WhatsApp <span class="req">*</span></label>
+            <input id="f-phone" name="phone" type="tel" maxlength="20" autocomplete="tel" placeholder="+91 98xxxxxxxx" required>
+          </div>
+          <div class="full">
+            <label for="f-business">Business / Trade <span class="req">*</span></label>
+            <input id="f-business" name="business" type="text" maxlength="100" placeholder="For example: garage, tailor, salon, bakery, kirana store" required>
+          </div>
+          <div class="full">
+            <label for="f-workflow">Workflow or task you want simplified <span class="req">*</span></label>
+            <textarea id="f-workflow" name="workflow" maxlength="1000" placeholder="Describe the everyday task that takes too long, is easy to forget, or needs paper or phone calls today." required></textarea>
+          </div>
+          <div class="full">
+            <label class="consent">
+              <input type="checkbox" name="consent" required>
+              <span>I agree that WerkLabs may store these details and contact me by phone or WhatsApp about my idea. See our <button type="button" class="link-btn" data-doc="privacy">Privacy Policy</button>.</span>
+            </label>
+          </div>
+        </div>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="form-foot">
+          <button class="btn btn-green" type="submit" id="idea-submit">Send My Idea <span class="arrow">&rarr;</span></button>
+          <p id="idea-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <div class="section-head reveal" style="margin-bottom: 36px;">
         <span class="eyebrow-tag">Get in Touch</span>
-        <h2>Have a Problem Worth Solving?</h2>
-        <p class="lead">Whether you run a workshop, manage a team, or have an issue you want turned into a tool, we would love to hear from you.</p>
+        <h2>Talk to the WerkLabs Team.</h2>
       </div>
       <div class="contact-grid">
         <a class="c-card reveal d1" href="mailto:labs2werk@gmail.com">
           <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
-          <div class="k">Email for Communication</div>
+          <div class="k">Email</div>
           <div class="v">labs2werk@gmail.com</div>
         </a>
         <a class="c-card reveal d2" href="tel:+917021215075">
@@ -457,9 +505,7 @@
         </a>
       </div>
       <div class="contact-actions reveal">
-        <a href="https://wa.me/917021215075" target="_blank" rel="noopener" class="btn btn-green">Chat on WhatsApp <span class="arrow">&rarr;</span></a>
-        <a href="mailto:labs2werk@gmail.com" class="btn btn-outline">Email Us</a>
-        <a href="tel:+917021215075" class="btn btn-outline">Call +91 70212 15075</a>
+        <a href="https://wa.me/917021215075" target="_blank" rel="noopener" class="btn btn-green" data-track="whatsapp">Chat on WhatsApp <span class="arrow">&rarr;</span></a>
       </div>
     </div>
   </section>
@@ -472,12 +518,12 @@
     <div class="foot-links">
       <button type="button" data-doc="terms">Terms of Service</button>
       <button type="button" data-doc="privacy">Privacy Policy</button>
-      <a href="https://werkbook.in" target="_blank" rel="noopener">WerkBook</a>
+      <a href="https://werkbook.in" target="_blank" rel="noopener" data-track="werkbook">WerkBook</a>
     </div>
   </div>
 </footer>
 
-<!-- Legal modal, opened from the footer -->
+<!-- Legal modal, opened from the footer and the form -->
 <div class="modal" id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-title">
   <div class="modal-card">
     <div class="modal-top">
@@ -498,7 +544,7 @@
         <p>By accessing this website or creating an account for any WerkLabs app, you agree to these Terms of Service. If you use a WerkLabs app on behalf of a business, you confirm that you are authorised to bind that business to these terms.</p>
 
         <h3>2. Eligibility</h3>
-        <p>You must be at least 18 years old, or use our services under the supervision of a parent or legal guardian, to create an account. You must provide accurate information when you register.</p>
+        <p>You must be at least 18 years old, or use our services under the supervision of a parent or legal guardian, to create an account. You must provide accurate information when you register or send us an enquiry.</p>
 
         <h3>3. Services</h3>
         <p>WerkLabs provides simple, affordable software apps for everyday businesses. Our first app, WerkBook, manages garage and workshop operations, including job cards, vehicle history, customer alerts, inventory, finances and workforce records. We may launch new apps, and improve, change or add features over time. We will give reasonable notice of any change that materially affects your use.</p>
@@ -551,7 +597,8 @@
         <ul>
           <li>Account details: name, mobile number, email address and business name.</li>
           <li>Usage details: how you use our website and apps, device information and log data.</li>
-          <li>Enquiry details: information you send us through email, phone or our contact forms.</li>
+          <li>Idea form details: name, phone or WhatsApp number, business or trade, and the workflow you describe when you submit the "Share Your Idea" form.</li>
+          <li>Enquiry details: information you send us through email, phone, WhatsApp or our contact forms.</li>
           <li>Billing details: subscription and payment status. Card details are handled by our payment providers.</li>
         </ul>
 
@@ -559,7 +606,7 @@
         <p>When a business, such as a garage using WerkBook, records its customers' names, contact numbers, vehicle registration numbers and service history in one of our apps, the business is the data fiduciary for that information. WerkLabs acts as a data processor on the business's behalf, processing it only to provide the service and under the business's instructions.</p>
 
         <h3>4. Purposes and Consent</h3>
-        <p>We process personal data only for specified and lawful purposes, such as creating and managing accounts, providing our apps, sending service and billing messages, responding to enquiries, improving our services and meeting legal obligations. We rely on your consent where the DPDP Act requires it, and you may withdraw consent at any time. Withdrawing consent does not affect processing already carried out before withdrawal.</p>
+        <p>We process personal data only for specified and lawful purposes, such as creating and managing accounts, providing our apps, sending service and billing messages, responding to enquiries and ideas, improving our services and meeting legal obligations. When you submit the idea form, you consent to us storing your details and contacting you by phone or WhatsApp about your idea. We rely on your consent where the DPDP Act requires it, and you may withdraw consent at any time. Withdrawing consent does not affect processing already carried out before withdrawal.</p>
 
         <h3>5. Children's Data</h3>
         <p>We do not knowingly process personal data of children, meaning anyone under 18, without verifiable consent from a parent or lawful guardian. We do not track children or show them targeted advertising.</p>
@@ -588,7 +635,7 @@
         <p>If you have a concern about how we handle your personal data, contact us at <a href="mailto:labs2werk@gmail.com">labs2werk@gmail.com</a>. We will respond within the timeline prescribed under the DPDP Act and its rules. If you are not satisfied with our response, you may approach the Data Protection Board of India.</p>
 
         <h3>11. Cookies and Analytics</h3>
-        <p>Our website may use cookies and similar technologies to keep it working and understand how it is used. You can control cookies through your browser settings.</p>
+        <p>We do not use advertising cookies. We keep anonymous counts of page views and clicks on the WerkBook and WhatsApp links in our own database, so we can understand how the website is used. These records do not include your name, phone number, IP address or any tracking identifier. The idea form stores only the details you choose to enter.</p>
 
         <h3>12. Changes to This Policy</h3>
         <p>We may update this policy from time to time. We will post the revised version here and update the date above.</p>
@@ -639,6 +686,7 @@
   modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
 </script>
+<script type="module" src="/js/site.js"></script>
 
 </body>
 </html>

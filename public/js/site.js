@@ -1,0 +1,97 @@
+// Public website behaviour: lightweight event logging and the "Share Your Idea" form.
+// Logged data: event type, a link name (werkbook / whatsapp), the page path and a server timestamp.
+// No IP address, cookies or user identifiers are stored by this script.
+import { db } from "./firebase.js";
+import { addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore.js";
+
+const PHONE_PATTERN = /^[+0-9 ]{10,20}$/;
+
+function logEvent(type, target = "") {
+  try {
+    addDoc(collection(db, "analytics"), {
+      type,
+      target,
+      path: location.pathname.slice(0, 200),
+      createdAt: serverTimestamp()
+    }).catch(() => {});
+  } catch (_) {
+    // Tracking must never break the page.
+  }
+}
+
+// Page view, once per load.
+logEvent("pageview");
+
+// Clicks on elements marked with data-track="werkbook" or data-track="whatsapp".
+document.querySelectorAll("[data-track]").forEach((el) => {
+  el.addEventListener("click", () => logEvent("click", el.dataset.track));
+});
+
+// Idea submission form.
+const form = document.getElementById("idea-form");
+const statusEl = document.getElementById("idea-status");
+const submitBtn = document.getElementById("idea-submit");
+
+function setStatus(message, isError = false) {
+  statusEl.textContent = message;
+  statusEl.dataset.state = isError ? "error" : "ok";
+}
+
+if (form) {
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    // Honeypot: real visitors leave this field empty. Bots that fill it see a success message, but nothing is saved.
+    const honeypot = form.elements.website.value;
+    if (honeypot) {
+      form.reset();
+      setStatus("Thank you! We have received your idea.");
+      return;
+    }
+
+    const name = form.elements.name.value.trim();
+    const phone = form.elements.phone.value.trim();
+    const business = form.elements.business.value.trim();
+    const workflow = form.elements.workflow.value.trim();
+
+    if (!name || name.length > 100) {
+      setStatus("Please enter your name (up to 100 characters).", true);
+      return;
+    }
+    if (!PHONE_PATTERN.test(phone) || phone.replace(/\D/g, "").length < 10) {
+      setStatus("Please enter a valid phone or WhatsApp number with at least 10 digits.", true);
+      return;
+    }
+    if (!business || business.length > 100) {
+      setStatus("Please tell us your business or trade (up to 100 characters).", true);
+      return;
+    }
+    if (!workflow || workflow.length > 1000) {
+      setStatus("Please describe the work you want simplified (up to 1000 characters).", true);
+      return;
+    }
+    if (!form.elements.consent.checked) {
+      setStatus("Please tick the consent box so we can store your details and reply.", true);
+      return;
+    }
+
+    submitBtn.disabled = true;
+    setStatus("Sending...");
+    try {
+      await addDoc(collection(db, "submissions"), {
+        name,
+        phone,
+        business,
+        workflow,
+        status: "new",
+        createdAt: serverTimestamp()
+      });
+      form.reset();
+      setStatus("Thank you! We have received your idea and will be in touch soon.");
+    } catch (err) {
+      setStatus("Sorry, we could not send your idea right now. Please try again, or chat with us on WhatsApp.", true);
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+}
