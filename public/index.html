@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WerkLabs | Problem-Solving Software</title>
+<meta name="description" content="WerkLabs studies everyday operational problems and builds practical technology to solve them. Home of WerkBook, the digital record book for garages.">
+<style>
+  /* 60-30-10 colour rule (Pantone-based)
+     60%: Clear background   #FBFCFB  (white surfaces on top)
+     30%: Black              #101010  (Pantone Black 6 C)
+     10%: Bottle green       #1E4D3B  (Pantone 5535 C)            */
+  :root {
+    --clear: #fbfcfb;
+    --white: #ffffff;
+    --black: #101010;
+    --black-2: #1b1b1a;
+    --green: #1e4d3b;
+    --green-soft: #e7efeb;
+    --text: #101010;
+    --muted: #55605b;
+    --line: #e3e8e5;
+    --radius: 18px;
+    --shadow: 0 1px 2px rgba(16,16,16,.04), 0 12px 32px -18px rgba(16,16,16,.18);
+    color-scheme: light;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body {
+    font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    font-weight: 400; background: var(--clear); color: var(--text);
+    line-height: 1.65; overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  /* No bold anywhere on the site */
+  h1, h2, h3, h4, strong, b, th, .logo, .btn, .tag, .stat strong, .avatar, .num { font-weight: 400 !important; }
+  a { color: var(--green); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+  .eyebrow-tag { display: inline-block; font-size: .95rem; color: var(--green); letter-spacing: .01em; margin-bottom: 14px; }
+  h1 { font-size: clamp(2.4rem, 5.6vw, 4.2rem); line-height: 1.06; letter-spacing: -0.025em; }
+  h2 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); line-height: 1.15; letter-spacing: -0.02em; }
+  h3 { font-size: 1.22rem; line-height: 1.35; }
+  .lead { font-size: 1.12rem; color: var(--muted); max-width: 640px; margin-top: 18px; }
+  .section-head { margin-bottom: 56px; max-width: 720px; }
+  section { padding: 120px 0; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 15px 28px; border-radius: 12px;
+    text-decoration: none; font-size: 1rem; cursor: pointer; border: 0; font-family: inherit;
+    transition: transform .25s ease, background .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-green { background: var(--green); color: #fff; box-shadow: 0 14px 28px -14px rgba(30,77,59,.8); }
+  .btn-green:hover { background: #163a2d; }
+  .btn-outline { border: 1px solid rgba(255,255,255,.35); color: #fff; background: transparent; }
+  .btn-outline:hover { background: rgba(255,255,255,.08); }
+  .btn-outline-dark { border: 1px solid var(--black); color: var(--black); background: transparent; }
+  .btn-outline-dark:hover { background: var(--black); color: #fff; }
+  .btn .arrow { transition: transform .25s ease; }
+  .btn:hover .arrow { transform: translateX(4px); }
+
+  /* Header */
+  header {
+    position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 50;
+    background: rgba(16,16,16,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    transition: box-shadow .3s ease;
+  }
+  header.scrolled { box-shadow: 0 10px 30px -12px rgba(0,0,0,.5); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 74px; }
+  .logo { font-size: 1.35rem; color: #fff; text-decoration: none; letter-spacing: -0.01em; }
+  .logo i { font-style: normal; color: #6fa58c; }
+  nav { display: flex; gap: 34px; align-items: center; }
+  nav a { color: #c7cfcb; text-decoration: none; font-size: .95rem; position: relative; transition: color .2s; }
+  nav a::after { content: ""; position: absolute; left: 0; bottom: -6px; height: 2px; width: 0; background: #6fa58c; transition: width .3s ease; }
+  nav a:hover { color: #fff; }
+  nav a:hover::after { width: 100%; }
+  .nav-cta { padding: 10px 20px; border-radius: 10px; background: var(--green); color: #fff !important; }
+  .nav-cta::after { display: none; }
+  .nav-cta:hover { background: #163a2d; }
+
+  /* Hero (30%: black) */
+  .hero { position: relative; overflow: hidden; min-height: 100vh; display: flex; align-items: center; background: var(--black); color: #fff; padding: 140px 0 96px; }
+  .hero .grid-bg {
+    position: absolute; inset: 0; opacity: .06; pointer-events: none;
+    background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .hero .glow {
+    position: absolute; width: 560px; height: 560px; border-radius: 50%; right: -200px; top: -180px;
+    background: radial-gradient(circle, rgba(30,77,59,.9), rgba(30,77,59,0) 65%); filter: blur(20px);
+    animation: drift 16s ease-in-out infinite;
+  }
+  @keyframes drift { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-30px, 30px); } }
+  .hero .wrap { position: relative; z-index: 2; }
+  .hero .eyebrow-tag { color: #9cc3b1; opacity: 0; animation: rise .8s ease .1s forwards; }
+  h1 .line { display: block; opacity: 0; transform: translateY(26px); animation: rise .9s cubic-bezier(.2,.7,.2,1) forwards; }
+  h1 .line:nth-child(2) { animation-delay: .15s; }
+  h1 .line:nth-child(3) { animation-delay: .3s; }
+  .hero h1 .accent { color: #6fa58c; }
+  .hero .lead { color: #b9c4bf; opacity: 0; animation: rise .9s ease .5s forwards; }
+  .hero-actions { margin-top: 40px; display: flex; gap: 14px; flex-wrap: wrap; opacity: 0; animation: rise .9s ease .7s forwards; }
+  .hero-stats {
+    margin-top: 72px; display: grid; grid-template-columns: repeat(3, minmax(0, 200px)); gap: 40px;
+    padding-top: 36px; border-top: 1px solid rgba(255,255,255,.12); opacity: 0; animation: rise .9s ease .9s forwards;
+  }
+  .stat strong { display: block; font-size: 1.9rem; color: #fff; }
+  .stat span { font-size: .95rem; color: #9aa7a1; }
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+
+  .reveal { opacity: 0; transform: translateY(34px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .d1 { transition-delay: .08s; } .d2 { transition-delay: .16s; } .d3 { transition-delay: .24s; } .d4 { transition-delay: .32s; }
+
+  /* Approach (60%: clear) */
+  .approach { background: var(--clear); }
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 24px; }
+  @media (max-width: 960px) { .steps { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+  .step {
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 36px 30px;
+    box-shadow: var(--shadow); transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+  }
+  .step:hover { transform: translateY(-6px); border-color: var(--green); }
+  .step .letter {
+    width: 56px; height: 56px; border-radius: 16px; background: var(--green); color: #fff;
+    display: grid; place-items: center; font-size: 1.6rem; margin-bottom: 28px;
+  }
+  .step h3 { margin-bottom: 10px; }
+  .step p { color: var(--muted); font-size: .97rem; }
+
+  /* WerkBook (60%: clear) */
+  .werkbook { background: var(--clear); border-top: 1px solid var(--line); }
+  .wb-hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: center; margin-bottom: 110px; }
+  @media (max-width: 900px) { .wb-hero { grid-template-columns: 1fr; gap: 48px; } }
+  .wb-hero h2 { margin-bottom: 20px; }
+  .wb-hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 16px; }
+  .wb-badges { display: flex; gap: 10px; flex-wrap: wrap; margin: 24px 0 32px; }
+  .badge { font-size: .92rem; padding: 7px 14px; border-radius: 999px; background: var(--green-soft); color: var(--green); }
+  .wb-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .device { background: var(--black); border-radius: 28px; padding: 28px; box-shadow: 0 40px 70px -30px rgba(16,16,16,.55); }
+  .screen { background: var(--white); border-radius: 20px; padding: 24px; animation: bob 6s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .screen .top { display: flex; justify-content: space-between; align-items: center; font-size: .85rem; color: var(--muted); }
+  .screen .job { font-size: 1.08rem; margin: 6px 0 16px; }
+  .screen .row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); font-size: .93rem; }
+  .pill { font-size: .8rem; padding: 3px 11px; border-radius: 999px; background: var(--green-soft); color: var(--green); }
+  .pill.dark { background: var(--black); color: #fff; }
+  .screen .actions { display: flex; gap: 10px; margin-top: 16px; }
+  .screen .actions span { flex: 1; text-align: center; padding: 11px; border-radius: 10px; font-size: .9rem; }
+  .screen .actions .yes { background: var(--green); color: #fff; }
+  .screen .actions .no { border: 1px solid var(--line); }
+
+  .problems-head { margin-bottom: 36px; max-width: 720px; }
+  .problems-head h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+  .problems { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 22px; }
+  @media (max-width: 760px) { .problems { grid-template-columns: 1fr; } }
+  .problem {
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px;
+    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+  }
+  .problem:hover { transform: translateY(-5px); box-shadow: 0 24px 40px -24px rgba(16,16,16,.28); border-color: var(--green); }
+  .problem .ico {
+    width: 48px; height: 48px; border-radius: 14px; background: var(--green-soft); color: var(--green);
+    display: grid; place-items: center; margin-bottom: 22px;
+  }
+  .problem .ico svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .problem .issue { font-size: .82rem; color: #8a4b1f; background: #fdf1e7; display: inline-block; padding: 3px 10px; border-radius: 999px; margin-bottom: 12px; }
+  .problem h3 { margin-bottom: 10px; }
+  .problem .fix { color: var(--muted); font-size: .97rem; }
+  .problem .fix b { color: var(--green); font-weight: 400; }
+
+  /* About (60%: white) */
+  .about { background: var(--white); border-top: 1px solid var(--line); }
+  .about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 72px; align-items: center; }
+  @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; gap: 48px; } }
+  .about p { color: var(--muted); font-size: 1.05rem; margin-bottom: 18px; }
+  .values { display: grid; gap: 14px; margin-top: 32px; }
+  .value { display: flex; gap: 16px; align-items: flex-start; padding: 20px 22px; border: 1px solid var(--line); border-radius: 14px; }
+  .value .mark { width: 10px; height: 10px; border-radius: 50%; background: var(--green); margin-top: 9px; flex: 0 0 10px; }
+  .value h3 { font-size: 1.05rem; margin-bottom: 4px; }
+  .value p { font-size: .95rem; margin: 0; }
+  .founder {
+    background: var(--black); color: #fff; border-radius: 26px; padding: 48px; position: relative; overflow: hidden;
+    box-shadow: 0 40px 70px -40px rgba(16,16,16,.6);
+  }
+  .founder::after {
+    content: ""; position: absolute; width: 260px; height: 260px; border-radius: 50%; right: -100px; top: -100px;
+    background: radial-gradient(circle, rgba(30,77,59,.9), rgba(30,77,59,0) 70%);
+  }
+  .avatar {
+    width: 84px; height: 84px; border-radius: 22px; background: var(--green); display: grid; place-items: center;
+    font-size: 1.6rem; margin-bottom: 26px; position: relative; z-index: 1;
+  }
+  .founder h3 { font-size: 1.6rem; position: relative; z-index: 1; }
+  .founder .role { color: #9cc3b1; margin: 6px 0 20px; position: relative; z-index: 1; }
+  .founder p { color: #c7cfcb; font-size: 1rem; position: relative; z-index: 1; }
+  .li-icon {
+    display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin-top: 28px;
+    border-radius: 12px; background: #fff; color: var(--black); position: relative; z-index: 1; transition: transform .25s ease, background .25s;
+  }
+  .li-icon svg { width: 22px; height: 22px; fill: currentColor; }
+  .li-icon:hover { transform: translateY(-3px); background: var(--green-soft); }
+
+  /* Get in Touch (30%: black) */
+  .contact { background: var(--black); color: #fff; }
+  .contact .eyebrow-tag { color: #9cc3b1; }
+  .contact .lead { color: #b9c4bf; }
+  .contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 22px; }
+  @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+  .c-card {
+    padding: 34px; border-radius: 20px; background: var(--black-2); border: 1px solid rgba(255,255,255,.1);
+    text-decoration: none; color: #fff; display: block; transition: transform .35s ease, border-color .35s, background .35s;
+  }
+  .c-card:hover { transform: translateY(-5px); border-color: #6fa58c; background: #222220; }
+  .c-card .k { font-size: .95rem; color: #9aa7a1; }
+  .c-card .v { font-size: 1.12rem; margin-top: 10px; word-break: break-word; }
+  .c-card .ico { width: 44px; height: 44px; border-radius: 12px; background: var(--green); display: grid; place-items: center; margin-bottom: 22px; }
+  .c-card .ico svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .c-card.li .ico svg { fill: #fff; stroke: none; }
+
+  /* Footer (30%: black) */
+  footer { background: var(--black); color: #9aa7a1; font-size: .95rem; padding: 48px 0 40px; border-top: 1px solid rgba(255,255,255,.08); }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+  .foot-links { display: flex; gap: 26px; align-items: center; flex-wrap: wrap; }
+  .foot-links button, .foot-links a {
+    background: none; border: 0; padding: 0; font: inherit; color: #c7cfcb; cursor: pointer; text-decoration: none; transition: color .2s;
+  }
+  .foot-links button:hover, .foot-links a:hover { color: #6fa58c; }
+
+  /* Legal modal (opened from footer) */
+  .modal {
+    position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center;
+    background: rgba(16,16,16,.6); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); padding: 24px;
+  }
+  .modal.open { display: flex; animation: fade .3s ease; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .modal-card {
+    background: var(--clear); color: var(--text); border-radius: 24px; width: min(860px, 100%); max-height: 86vh;
+    display: flex; flex-direction: column; box-shadow: 0 40px 80px -30px rgba(0,0,0,.5); animation: pop .35s cubic-bezier(.2,.7,.2,1);
+  }
+  @keyframes pop { from { transform: translateY(18px) scale(.98); opacity: 0; } to { transform: none; opacity: 1; } }
+  .modal-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 32px; border-bottom: 1px solid var(--line); }
+  .modal-tabs { display: flex; gap: 8px; }
+  .modal-tabs button {
+    font: inherit; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--white); color: var(--text); cursor: pointer; transition: background .2s, color .2s;
+  }
+  .modal-tabs button.active { background: var(--green); color: #fff; border-color: var(--green); }
+  .modal-close {
+    width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--white); cursor: pointer;
+    font-size: 1.2rem; color: var(--text); flex: 0 0 40px; transition: background .2s;
+  }
+  .modal-close:hover { background: var(--black); color: #fff; }
+  .modal-body { overflow-y: auto; padding: 36px 40px 44px; }
+  .legal-doc[hidden] { display: none; }
+  .legal-doc h2 { font-size: 1.9rem; margin-bottom: 4px; }
+  .legal-doc .updated { color: var(--muted); font-size: .95rem; margin: 8px 0 28px; }
+  .legal-doc h3 { margin: 30px 0 8px; font-size: 1.08rem; }
+  .legal-doc p, .legal-doc li { color: var(--muted); font-size: .96rem; margin-bottom: 10px; }
+  .legal-doc ul { padding-left: 22px; margin-bottom: 10px; }
+  .legal-doc a { color: var(--green); }
+  .legal-note { margin: 0 0 24px; padding: 16px 20px; border-radius: 14px; background: var(--white); border: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
+
+  @media (max-width: 860px) {
+    nav a:not(.nav-cta) { display: none; }
+    .hero { min-height: auto; padding: 130px 0 80px; }
+    .hero-stats { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+    .hero-stats .stat strong { font-size: 1.4rem; }
+    section { padding: 88px 0; }
+    .founder { padding: 36px; }
+    .modal-body { padding: 26px 22px 36px; }
+    .modal-top { padding: 16px 18px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal, h1 .line, .eyebrow-tag, .lead, .hero-actions, .hero-stats { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap">
+    <a href="#top" class="logo">Werk<i>Labs</i></a>
+    <nav>
+      <a href="#approach">Approach</a>
+      <a href="#werkbook">WerkBook</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="nav-cta">Get in Touch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="grid-bg"></div>
+    <div class="glow"></div>
+    <div class="wrap">
+      <span class="eyebrow-tag">WerkLabs Technologies</span>
+      <h1>
+        <span class="line">We Notice the Everyday Problems.</span>
+        <span class="line"><span class="accent">We Build the Technology</span></span>
+        <span class="line">That Solves Them.</span>
+      </h1>
+      <p class="lead">WerkLabs studies the daily issues that slow people and businesses down, then builds practical software to fix them. Our first product, WerkBook, is built for garages across India.</p>
+      <div class="hero-actions">
+        <a href="#werkbook" class="btn btn-green">Explore WerkBook <span class="arrow">&rarr;</span></a>
+        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>2026</strong><span>Founded</span></div>
+        <div class="stat"><strong>1</strong><span>Live Product</span></div>
+        <div class="stat"><strong>India</strong><span>Built for Real Problems</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="approach" class="approach">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow-tag">Our Approach</span>
+        <h2>We Watch Daily Problems Closely, Then Solve Them With Technology.</h2>
+        <p class="lead">Useful software starts with an ordinary frustration: a repeated phone call, a lost record, a delayed approval. We look for these patterns in everyday work and build focused tools to remove them.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal d1">
+          <div class="letter">E</div>
+          <h3>Explore</h3>
+          <p>Spend time with the people doing the work and notice the issues they repeat every day.</p>
+        </div>
+        <div class="step reveal d2">
+          <div class="letter">M</div>
+          <h3>Map the Problem</h3>
+          <p>Narrow each issue to a clear, specific problem with a root cause we can measure.</p>
+        </div>
+        <div class="step reveal d3">
+          <div class="letter">S</div>
+          <h3>Solve With Technology</h3>
+          <p>Design the simplest technology that solves the root cause, then test it with real users early.</p>
+        </div>
+        <div class="step reveal d4">
+          <div class="letter">I</div>
+          <h3>Improve Continuously</h3>
+          <p>Track results, listen to feedback, and keep refining until the problem is genuinely gone.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="werkbook" class="werkbook">
+    <div class="wrap">
+
+      <div class="wb-hero">
+        <div class="reveal">
+          <span class="eyebrow-tag">Live Product</span>
+          <h2>WerkBook: Your Garage, Better Organised.</h2>
+          <p>WerkBook is the digital record book for your workshop. It solves the daily problems that cost garages time and money, from lost paper job cards to unpaid parts and missed service reminders.</p>
+          <div class="wb-badges">
+            <span class="badge">Profitable</span>
+            <span class="badge">Digital</span>
+            <span class="badge">Automated</span>
+          </div>
+          <div class="wb-actions">
+            <a href="https://werkbook.in" target="_blank" rel="noopener" class="btn btn-green">Visit werkbook.in <span class="arrow">&rarr;</span></a>
+          </div>
+        </div>
+
+        <div class="device reveal d2">
+          <div class="screen">
+            <div class="top"><span>Job #FY26/104</span><span class="pill">Vehicle In</span></div>
+            <div class="job">Digital Job Card</div>
+            <div class="row"><span>Vehicle</span><span>MH 01 BK 99</span></div>
+            <div class="row"><span>Customer complaint</span><span>Recorded</span></div>
+            <div class="row"><span>Supplier payment</span><span class="pill dark">−₹4,200</span></div>
+            <div class="row"><span>Stock: Oil filter</span><span class="pill dark">Out of Stock</span></div>
+            <div class="actions"><span class="yes">Send Estimate</span><span class="no">Reminders</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="problems-head reveal">
+        <span class="eyebrow-tag">Daily Problems, Solved</span>
+        <h2>How WerkBook Fixes What Slows Your Workshop Down.</h2>
+      </div>
+      <div class="problems">
+        <div class="problem reveal d1">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 12h6M9 16h4"/></svg></div>
+          <span class="issue">Problem</span>
+          <h3>Paper Diaries Get Lost</h3>
+          <p class="fix"><b>Solution:</b> Digital job cards save complaints and vehicle details directly on your phone.</p>
+        </div>
+        <div class="problem reveal d2">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div>
+          <span class="issue">Problem</span>
+          <h3>Repair History Takes Too Long to Find</h3>
+          <p class="fix"><b>Solution:</b> Search by number plate and see any vehicle's repair history in two seconds.</p>
+        </div>
+        <div class="problem reveal d3">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
+          <span class="issue">Problem</span>
+          <h3>Customers Forget Renewals and Services</h3>
+          <p class="fix"><b>Solution:</b> Automatic WhatsApp reminders for service, insurance and birthdays keep customers returning.</p>
+        </div>
+        <div class="problem reveal d1">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h2"/></svg></div>
+          <span class="issue">Problem</span>
+          <h3>Money Goes Missing Unnoticed</h3>
+          <p class="fix"><b>Solution:</b> A money ledger tracks money in and out, and shows your daily profit at a glance.</p>
+        </div>
+        <div class="problem reveal d2">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/></svg></div>
+          <span class="issue">Problem</span>
+          <h3>Parts Run Out Mid-Job</h3>
+          <p class="fix"><b>Solution:</b> Smart inventory alerts you when oil or spare parts are low, before the job stops.</p>
+        </div>
+        <div class="problem reveal d3">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/></svg></div>
+          <span class="issue">Problem</span>
+          <h3>Attendance and Salaries Are Hard to Track</h3>
+          <p class="fix"><b>Solution:</b> Team attendance and salary payouts are managed in one simple digital sheet.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <span class="eyebrow-tag">About</span>
+        <h2>A Small Team With a Practical Mindset.</h2>
+        <p>WerkLabs builds software and tools for everyday operational problems. We believe the best technology is the one that quietly removes a frustration from someone's day.</p>
+        <p>Our work starts on the ground, with the people who run into these problems every day, and ends with tools they can rely on.</p>
+        <div class="values">
+          <div class="value"><span class="mark"></span><div><h3>Start With the Problem</h3><p>We solve real issues, not imagined ones.</p></div></div>
+          <div class="value"><span class="mark"></span><div><h3>Keep It Simple</h3><p>Tools should be easy to adopt on the first day.</p></div></div>
+          <div class="value"><span class="mark"></span><div><h3>Protect People's Data</h3><p>We handle information with care and in line with Indian law.</p></div></div>
+        </div>
+      </div>
+      <div class="founder reveal d2">
+        <div class="avatar">MK</div>
+        <h3>Mayur Kharat</h3>
+        <div class="role">Founder</div>
+        <p>Sustainability professional with over a decade of experience, bringing a systems-thinking approach to the problems we solve.</p>
+        <a class="li-icon" href="https://www.linkedin.com/in/mrkharat25" target="_blank" rel="noopener" aria-label="LinkedIn profile of Mayur Kharat">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow-tag">Get in Touch</span>
+        <h2>Have a Problem Worth Solving?</h2>
+        <p class="lead">Whether you run a workshop, manage a team, or have an issue you want turned into a tool, we would love to hear from you.</p>
+      </div>
+      <div class="contact-grid">
+        <a class="c-card reveal d1" href="mailto:labs2werk@gmail.com">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+          <div class="k">Email for Communication</div>
+          <div class="v">labs2werk@gmail.com</div>
+        </a>
+        <a class="c-card reveal d2" href="tel:+917021215075">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div>
+          <div class="k">Phone</div>
+          <div class="v">+91 70212 15075</div>
+        </a>
+        <a class="c-card li reveal d3" href="https://www.linkedin.com/company/werklabs" target="_blank" rel="noopener" aria-label="WerkLabs on LinkedIn">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+          <div class="k">LinkedIn</div>
+          <div class="v">WerkLabs</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 WerkLabs Technologies. All rights reserved.</span>
+    <div class="foot-links">
+      <button type="button" data-doc="terms">Terms of Service</button>
+      <button type="button" data-doc="privacy">Privacy Policy</button>
+      <a href="https://werkbook.in" target="_blank" rel="noopener">WerkBook</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Legal modal, opened from the footer -->
+<div class="modal" id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-title">
+  <div class="modal-card">
+    <div class="modal-top">
+      <div class="modal-tabs">
+        <button type="button" data-tab="terms" class="active">Terms of Service</button>
+        <button type="button" data-tab="privacy">Privacy Policy</button>
+      </div>
+      <button type="button" class="modal-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+
+      <div class="legal-doc" data-doc="terms">
+        <h2 id="legal-title">Terms of Service</h2>
+        <p class="updated">Last updated: 10 November 2026</p>
+        <p class="legal-note">These terms govern your use of the WerkLabs website and the WerkBook software. Please read them carefully before using our services.</p>
+
+        <h3>1. Acceptance of Terms</h3>
+        <p>By accessing this website or creating an account for WerkBook, you agree to these Terms of Service. If you use WerkBook on behalf of a business, you confirm that you are authorised to bind that business to these terms.</p>
+
+        <h3>2. Eligibility</h3>
+        <p>You must be at least 18 years old, or use our services under the supervision of a parent or legal guardian, to create an account. You must provide accurate information when you register.</p>
+
+        <h3>3. Services</h3>
+        <p>WerkBook is a software service for managing garage and workshop operations, including job cards, vehicle history, customer alerts, inventory, finances and workforce records. We may improve, change or add features over time, and we will give reasonable notice of any change that materially affects your use.</p>
+
+        <h3>4. Free Trial, Plans and Payment</h3>
+        <ul>
+          <li>New accounts may use a 30-day free trial. Trial access ends automatically unless you choose a paid plan.</li>
+          <li>Paid plans are available monthly or annually at the prices shown on the WerkBook website, in Indian Rupees, excluding applicable taxes.</li>
+          <li>Paid plans renew automatically at the end of each billing period unless you cancel before renewal.</li>
+          <li>Payments are processed by third-party payment providers. We do not store your full card details.</li>
+        </ul>
+
+        <h3>5. Account Responsibilities</h3>
+        <p>You are responsible for keeping your login details confidential and for all activity under your account. Tell us promptly at labs2werk@gmail.com if you suspect unauthorised access.</p>
+
+        <h3>6. Acceptable Use</h3>
+        <p>You agree not to misuse WerkBook, including by uploading unlawful content, attempting to gain unauthorised access to our systems, reverse engineering the software, or interfering with other users.</p>
+
+        <h3>7. Customer Data You Manage</h3>
+        <p>When you record information about your own customers, such as names, contact numbers and vehicle details, you are responsible for collecting and using that data lawfully, including giving your customers any notice and obtaining any consent required under the Digital Personal Data Protection Act, 2023. WerkLabs processes that data on your behalf, as described in our Privacy Policy.</p>
+
+        <h3>8. Intellectual Property</h3>
+        <p>WerkBook, the WerkLabs name, logos, designs and content are owned by WerkLabs or its licensors. These terms do not give you any ownership of them. You keep ownership of the data you enter into WerkBook.</p>
+
+        <h3>9. Availability and Disclaimers</h3>
+        <p>We work to keep WerkBook available and secure, but we do not promise uninterrupted service. The service is provided on an as-is basis to the extent permitted by law.</p>
+
+        <h3>10. Limitation of Liability</h3>
+        <p>To the maximum extent permitted by law, WerkLabs is not liable for indirect or consequential losses, including loss of profit or business. Our total liability for any claim is limited to the fees you paid to us in the three months before the claim arose.</p>
+
+        <h3>11. Suspension and Termination</h3>
+        <p>You may cancel your subscription at any time from your account settings. We may suspend or end access if you breach these terms. On termination, you may export your data within a reasonable period before it is deleted, subject to any legal retention obligations.</p>
+
+        <h3>12. Governing Law and Disputes</h3>
+        <p>These terms are governed by the laws of India. Courts in India have jurisdiction over any dispute arising from them. Before starting legal proceedings, please contact us so we can try to resolve the issue informally.</p>
+
+        <h3>13. Contact</h3>
+        <p>For questions about these terms, write to <a href="mailto:labs2werk@gmail.com">labs2werk@gmail.com</a>.</p>
+      </div>
+
+      <div class="legal-doc" data-doc="privacy" hidden>
+        <h2>Privacy Policy</h2>
+        <p class="updated">Last updated: 10 November 2026</p>
+        <p class="legal-note">This policy explains how WerkLabs collects, uses, stores and protects personal data, in line with the Digital Personal Data Protection Act, 2023 (DPDP Act) and its rules.</p>
+
+        <h3>1. Who We Are</h3>
+        <p>WerkLabs Technologies is the data fiduciary for personal data we collect about website visitors, account holders and prospective customers. You can reach us at <a href="mailto:labs2werk@gmail.com">labs2werk@gmail.com</a> or +91 70212 15075.</p>
+
+        <h3>2. Personal Data We Collect</h3>
+        <ul>
+          <li>Account details: name, mobile number, email address and business name.</li>
+          <li>Usage details: how you use WerkBook, device information and log data.</li>
+          <li>Enquiry details: information you send us through email, phone or our contact forms.</li>
+          <li>Billing details: subscription and payment status. Card details are handled by our payment providers.</li>
+        </ul>
+
+        <h3>3. Customer Data Entered by Garages</h3>
+        <p>When a garage uses WerkBook to record its customers' names, contact numbers, vehicle registration numbers and service history, the garage is the data fiduciary for that information. WerkLabs acts as a data processor on the garage's behalf, processing it only to provide the service and under the garage's instructions.</p>
+
+        <h3>4. Purposes and Consent</h3>
+        <p>We process personal data only for specified and lawful purposes, such as creating and managing accounts, providing WerkBook, sending service and billing messages, responding to enquiries, improving our services and meeting legal obligations. We rely on your consent where the DPDP Act requires it, and you may withdraw consent at any time. Withdrawing consent does not affect processing already carried out before withdrawal.</p>
+
+        <h3>5. Children's Data</h3>
+        <p>We do not knowingly process personal data of children, meaning anyone under 18, without verifiable consent from a parent or lawful guardian. We do not track children or show them targeted advertising.</p>
+
+        <h3>6. Sharing Your Data</h3>
+        <p>We do not sell personal data. We share it only with service providers who help us run WerkBook, such as hosting, database, messaging and payment providers, and only as needed for those services. We may also disclose data where required by law or a lawful order. Where personal data is transferred outside India, we do so only as permitted by the DPDP Act and any notified restrictions.</p>
+
+        <h3>7. Retention</h3>
+        <p>We keep personal data only for as long as needed for the purpose it was collected, or as required by law. When the purpose is complete, we delete or anonymise the data.</p>
+
+        <h3>8. Security and Breach Notification</h3>
+        <p>We use reasonable technical and organisational safeguards to protect personal data against unauthorised access, loss or misuse. If a personal data breach occurs, we will inform the Data Protection Board of India and affected individuals as required by the DPDP Act.</p>
+
+        <h3>9. Your Rights</h3>
+        <p>As a data principal, you have the right to:</p>
+        <ul>
+          <li>Request a summary of the personal data we process about you and the processing activities.</li>
+          <li>Ask us to correct, complete or update inaccurate or incomplete data.</li>
+          <li>Ask us to erase personal data that is no longer needed for its purpose, subject to legal requirements.</li>
+          <li>Withdraw your consent at any time.</li>
+          <li>Seek grievance redressal from us, and nominate another person to exercise your rights in the event of your death or incapacity.</li>
+        </ul>
+        <p>To exercise these rights, email <a href="mailto:labs2werk@gmail.com">labs2werk@gmail.com</a>. We will verify your identity before acting on a request.</p>
+
+        <h3>10. Grievance Redressal</h3>
+        <p>If you have a concern about how we handle your personal data, contact us at <a href="mailto:labs2werk@gmail.com">labs2werk@gmail.com</a>. We will respond within the timeline prescribed under the DPDP Act and its rules. If you are not satisfied with our response, you may approach the Data Protection Board of India.</p>
+
+        <h3>11. Cookies and Analytics</h3>
+        <p>Our website may use cookies and similar technologies to keep it working and understand how it is used. You can control cookies through your browser settings.</p>
+
+        <h3>12. Changes to This Policy</h3>
+        <p>We may update this policy from time to time. We will post the revised version here and update the date above.</p>
+
+        <h3>13. Contact</h3>
+        <p>For any privacy questions, write to <a href="mailto:labs2werk@gmail.com">labs2werk@gmail.com</a> or call +91 70212 15075.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  const hdr = document.getElementById('hdr');
+  window.addEventListener('scroll', () => { hdr.classList.toggle('scrolled', window.scrollY > 20); }, { passive: true });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Legal modal
+  const modal = document.getElementById('legal-modal');
+  const tabs = modal.querySelectorAll('.modal-tabs button');
+  const docs = modal.querySelectorAll('.legal-doc');
+  function showDoc(name) {
+    docs.forEach(d => d.hidden = d.dataset.doc !== name);
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+    modal.querySelector('.modal-body').scrollTop = 0;
+  }
+  function openModal(name) {
+    showDoc(name);
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    modal.querySelector('.modal-close').focus();
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('[data-doc]').forEach(btn => {
+    if (btn.tagName === 'BUTTON' && !btn.closest('.modal')) {
+      btn.addEventListener('click', () => openModal(btn.dataset.doc));
+    }
+  });
+  tabs.forEach(t => t.addEventListener('click', () => showDoc(t.dataset.tab)));
+  modal.querySelector('.modal-close').addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+</script>
+
+</body>
+</html>
