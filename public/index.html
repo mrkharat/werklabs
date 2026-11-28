@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WerkLabs | Problem-Solving Software</title>
-<meta name="description" content="WerkLabs studies everyday operational problems and builds practical technology to solve them. Home of WerkBook, the digital record book for garages.">
+<meta name="description" content="WerkLabs Technologies is an Udyam-registered Indian startup that identifies everyday operational problems and builds simple, affordable, mobile-first apps for businesses. Home of WerkBook, the digital record book for garages.">
 <style>
   /* 60-30-10 colour rule (Pantone-based)
      60%: Clear background   #FBFCFB  (white surfaces on top)
@@ -170,6 +170,18 @@
   .problem h3 { margin-bottom: 10px; }
   .problem .fix { color: var(--muted); font-size: .97rem; }
   .problem .fix b { color: var(--green); font-weight: 400; }
+  .next-app {
+    display: flex; gap: 24px; align-items: flex-start; max-width: 760px; background: var(--white);
+    border: 1px dashed var(--green); border-radius: var(--radius); padding: 36px;
+  }
+  .next-app .ico {
+    flex: 0 0 48px; width: 48px; height: 48px; border-radius: 14px; background: var(--green-soft); color: var(--green);
+    display: grid; place-items: center;
+  }
+  .next-app .ico svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .next-app h3 { margin: 14px 0 10px; }
+  .next-app p { color: var(--muted); font-size: .97rem; margin-bottom: 20px; }
+  @media (max-width: 560px) { .next-app { flex-direction: column; padding: 26px; } }
 
   /* About (60%: white) */
   .about { background: var(--white); border-top: 1px solid var(--line); }
@@ -219,6 +231,7 @@
   .c-card .ico { width: 44px; height: 44px; border-radius: 12px; background: var(--green); display: grid; place-items: center; margin-bottom: 22px; }
   .c-card .ico svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .c-card.li .ico svg { fill: #fff; stroke: none; }
+  .contact-actions { margin-top: 36px; display: flex; gap: 14px; flex-wrap: wrap; }
 
   /* Footer (30%: black) */
   footer { background: var(--black); color: #9aa7a1; font-size: .95rem; padding: 48px 0 40px; border-top: 1px solid rgba(255,255,255,.08); }
@@ -286,7 +299,7 @@
     <a href="#top" class="logo">Werk<i>Labs</i></a>
     <nav>
       <a href="#approach">Approach</a>
-      <a href="#werkbook">WerkBook</a>
+      <a href="#products">Products</a>
       <a href="#about">About</a>
       <a href="#contact" class="nav-cta">Get in Touch</a>
     </nav>
@@ -305,15 +318,15 @@
         <span class="line"><span class="accent">We Build the Technology</span></span>
         <span class="line">That Solves Them.</span>
       </h1>
-      <p class="lead">WerkLabs studies the daily issues that slow people and businesses down, then builds practical software to fix them. Our first product, WerkBook, is built for garages across India.</p>
+      <p class="lead">WerkLabs Technologies is an Udyam-registered Indian startup. We identify everyday operational problems across different trades and build easy-to-use, low-cost software tools to solve them, starting with WerkBook, with more apps to follow.</p>
       <div class="hero-actions">
-        <a href="#werkbook" class="btn btn-green">Explore WerkBook <span class="arrow">&rarr;</span></a>
+        <a href="#products" class="btn btn-green">Explore Products <span class="arrow">&rarr;</span></a>
         <a href="#contact" class="btn btn-outline">Get in Touch</a>
       </div>
       <div class="hero-stats">
         <div class="stat"><strong>2026</strong><span>Founded</span></div>
-        <div class="stat"><strong>1</strong><span>Live Product</span></div>
-        <div class="stat"><strong>India</strong><span>Built for Real Problems</span></div>
+        <div class="stat"><strong>Udyam</strong><span>Registered Startup</span></div>
+        <div class="stat"><strong>1</strong><span>Live App, More Ahead</span></div>
       </div>
     </div>
   </div>
@@ -350,13 +363,13 @@
     </div>
   </section>
 
-  <section id="werkbook" class="werkbook">
+  <section id="products" class="werkbook">
     <div class="wrap">
 
       <div class="wb-hero">
         <div class="reveal">
-          <span class="eyebrow-tag">Live Product</span>
-          <h2>WerkBook: Your Garage, Better Organised.</h2>
+          <span class="eyebrow-tag">Our First Live App</span>
+          <h2>WerkBook — Record. Repair. Retain.</h2>
           <p>WerkBook is the digital record book for your workshop. It solves the daily problems that cost garages time and money, from lost paper job cards to unpaid parts and missed service reminders.</p>
           <div class="wb-badges">
             <span class="badge">Profitable</span>
@@ -381,46 +394,13 @@
         </div>
       </div>
 
-      <div class="problems-head reveal">
-        <span class="eyebrow-tag">Daily Problems, Solved</span>
-        <h2>How WerkBook Fixes What Slows Your Workshop Down.</h2>
-      </div>
-      <div class="problems">
-        <div class="problem reveal d1">
-          <div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 12h6M9 16h4"/></svg></div>
-          <span class="issue">Problem</span>
-          <h3>Paper Diaries Get Lost</h3>
-          <p class="fix"><b>Solution:</b> Digital job cards save complaints and vehicle details directly on your phone.</p>
-        </div>
-        <div class="problem reveal d2">
-          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div>
-          <span class="issue">Problem</span>
-          <h3>Repair History Takes Too Long to Find</h3>
-          <p class="fix"><b>Solution:</b> Search by number plate and see any vehicle's repair history in two seconds.</p>
-        </div>
-        <div class="problem reveal d3">
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
-          <span class="issue">Problem</span>
-          <h3>Customers Forget Renewals and Services</h3>
-          <p class="fix"><b>Solution:</b> Automatic WhatsApp reminders for service, insurance and birthdays keep customers returning.</p>
-        </div>
-        <div class="problem reveal d1">
-          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h2"/></svg></div>
-          <span class="issue">Problem</span>
-          <h3>Money Goes Missing Unnoticed</h3>
-          <p class="fix"><b>Solution:</b> A money ledger tracks money in and out, and shows your daily profit at a glance.</p>
-        </div>
-        <div class="problem reveal d2">
-          <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/></svg></div>
-          <span class="issue">Problem</span>
-          <h3>Parts Run Out Mid-Job</h3>
-          <p class="fix"><b>Solution:</b> Smart inventory alerts you when oil or spare parts are low, before the job stops.</p>
-        </div>
-        <div class="problem reveal d3">
-          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/></svg></div>
-          <span class="issue">Problem</span>
-          <h3>Attendance and Salaries Are Hard to Track</h3>
-          <p class="fix"><b>Solution:</b> Team attendance and salary payouts are managed in one simple digital sheet.</p>
+      <div class="next-app reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div>
+          <span class="badge">Next App in Discovery</span>
+          <h3>What Everyday Work Problem Should We Solve Next?</h3>
+          <p>We are currently studying the next app we will build. If a daily task in your work wastes time, paper or money, tell us about it and we will consider it for what we build next.</p>
+          <a href="#contact" class="btn btn-outline-dark">Tell Us the Problem <span class="arrow">&rarr;</span></a>
         </div>
       </div>
 
@@ -432,7 +412,7 @@
       <div class="reveal">
         <span class="eyebrow-tag">About</span>
         <h2>A Small Team With a Practical Mindset.</h2>
-        <p>WerkLabs builds software and tools for everyday operational problems. We believe the best technology is the one that quietly removes a frustration from someone's day.</p>
+        <p>WerkLabs is an Udyam-registered Indian startup building simple, affordable, mobile-first apps for everyday businesses, not just garages. We believe the best technology is the one that quietly removes a frustration from someone's day.</p>
         <p>Our work starts on the ground, with the people who run into these problems every day, and ends with tools they can rely on.</p>
         <div class="values">
           <div class="value"><span class="mark"></span><div><h3>Start With the Problem</h3><p>We solve real issues, not imagined ones.</p></div></div>
@@ -476,6 +456,11 @@
           <div class="v">WerkLabs</div>
         </a>
       </div>
+      <div class="contact-actions reveal">
+        <a href="https://wa.me/917021215075" target="_blank" rel="noopener" class="btn btn-green">Chat on WhatsApp <span class="arrow">&rarr;</span></a>
+        <a href="mailto:labs2werk@gmail.com" class="btn btn-outline">Email Us</a>
+        <a href="tel:+917021215075" class="btn btn-outline">Call +91 70212 15075</a>
+      </div>
     </div>
   </section>
 
@@ -506,22 +491,22 @@
 
       <div class="legal-doc" data-doc="terms">
         <h2 id="legal-title">Terms of Service</h2>
-        <p class="updated">Last updated: 10 November 2026</p>
-        <p class="legal-note">These terms govern your use of the WerkLabs website and the WerkBook software. Please read them carefully before using our services.</p>
+        <p class="updated">Last updated: 28 November 2026</p>
+        <p class="legal-note">These terms govern your use of the WerkLabs website and all WerkLabs apps, including WerkBook, whether available now or added in future. Please read them carefully before using our services.</p>
 
         <h3>1. Acceptance of Terms</h3>
-        <p>By accessing this website or creating an account for WerkBook, you agree to these Terms of Service. If you use WerkBook on behalf of a business, you confirm that you are authorised to bind that business to these terms.</p>
+        <p>By accessing this website or creating an account for any WerkLabs app, you agree to these Terms of Service. If you use a WerkLabs app on behalf of a business, you confirm that you are authorised to bind that business to these terms.</p>
 
         <h3>2. Eligibility</h3>
         <p>You must be at least 18 years old, or use our services under the supervision of a parent or legal guardian, to create an account. You must provide accurate information when you register.</p>
 
         <h3>3. Services</h3>
-        <p>WerkBook is a software service for managing garage and workshop operations, including job cards, vehicle history, customer alerts, inventory, finances and workforce records. We may improve, change or add features over time, and we will give reasonable notice of any change that materially affects your use.</p>
+        <p>WerkLabs provides simple, affordable software apps for everyday businesses. Our first app, WerkBook, manages garage and workshop operations, including job cards, vehicle history, customer alerts, inventory, finances and workforce records. We may launch new apps, and improve, change or add features over time. We will give reasonable notice of any change that materially affects your use.</p>
 
         <h3>4. Free Trial, Plans and Payment</h3>
         <ul>
           <li>New accounts may use a 30-day free trial. Trial access ends automatically unless you choose a paid plan.</li>
-          <li>Paid plans are available monthly or annually at the prices shown on the WerkBook website, in Indian Rupees, excluding applicable taxes.</li>
+          <li>Paid plans are available monthly or annually at the prices shown in the relevant app or on its website, in Indian Rupees, excluding applicable taxes.</li>
           <li>Paid plans renew automatically at the end of each billing period unless you cancel before renewal.</li>
           <li>Payments are processed by third-party payment providers. We do not store your full card details.</li>
         </ul>
@@ -530,16 +515,16 @@
         <p>You are responsible for keeping your login details confidential and for all activity under your account. Tell us promptly at labs2werk@gmail.com if you suspect unauthorised access.</p>
 
         <h3>6. Acceptable Use</h3>
-        <p>You agree not to misuse WerkBook, including by uploading unlawful content, attempting to gain unauthorised access to our systems, reverse engineering the software, or interfering with other users.</p>
+        <p>You agree not to misuse our website or apps, including by uploading unlawful content, attempting to gain unauthorised access to our systems, reverse engineering the software, or interfering with other users.</p>
 
         <h3>7. Customer Data You Manage</h3>
         <p>When you record information about your own customers, such as names, contact numbers and vehicle details, you are responsible for collecting and using that data lawfully, including giving your customers any notice and obtaining any consent required under the Digital Personal Data Protection Act, 2023. WerkLabs processes that data on your behalf, as described in our Privacy Policy.</p>
 
         <h3>8. Intellectual Property</h3>
-        <p>WerkBook, the WerkLabs name, logos, designs and content are owned by WerkLabs or its licensors. These terms do not give you any ownership of them. You keep ownership of the data you enter into WerkBook.</p>
+        <p>Our apps, including WerkBook, the WerkLabs name, logos, designs and content are owned by WerkLabs or its licensors. These terms do not give you any ownership of them. You keep ownership of the data you enter into our apps.</p>
 
         <h3>9. Availability and Disclaimers</h3>
-        <p>We work to keep WerkBook available and secure, but we do not promise uninterrupted service. The service is provided on an as-is basis to the extent permitted by law.</p>
+        <p>We work to keep our website and apps available and secure, but we do not promise uninterrupted service. The service is provided on an as-is basis to the extent permitted by law.</p>
 
         <h3>10. Limitation of Liability</h3>
         <p>To the maximum extent permitted by law, WerkLabs is not liable for indirect or consequential losses, including loss of profit or business. Our total liability for any claim is limited to the fees you paid to us in the three months before the claim arose.</p>
@@ -556,8 +541,8 @@
 
       <div class="legal-doc" data-doc="privacy" hidden>
         <h2>Privacy Policy</h2>
-        <p class="updated">Last updated: 10 November 2026</p>
-        <p class="legal-note">This policy explains how WerkLabs collects, uses, stores and protects personal data, in line with the Digital Personal Data Protection Act, 2023 (DPDP Act) and its rules.</p>
+        <p class="updated">Last updated: 28 November 2026</p>
+        <p class="legal-note">This policy explains how WerkLabs collects, uses, stores and protects personal data across the WerkLabs website and all WerkLabs apps, including WerkBook, in line with the Digital Personal Data Protection Act, 2023 (DPDP Act) and its rules.</p>
 
         <h3>1. Who We Are</h3>
         <p>WerkLabs Technologies is the data fiduciary for personal data we collect about website visitors, account holders and prospective customers. You can reach us at <a href="mailto:labs2werk@gmail.com">labs2werk@gmail.com</a> or +91 70212 15075.</p>
@@ -565,22 +550,22 @@
         <h3>2. Personal Data We Collect</h3>
         <ul>
           <li>Account details: name, mobile number, email address and business name.</li>
-          <li>Usage details: how you use WerkBook, device information and log data.</li>
+          <li>Usage details: how you use our website and apps, device information and log data.</li>
           <li>Enquiry details: information you send us through email, phone or our contact forms.</li>
           <li>Billing details: subscription and payment status. Card details are handled by our payment providers.</li>
         </ul>
 
-        <h3>3. Customer Data Entered by Garages</h3>
-        <p>When a garage uses WerkBook to record its customers' names, contact numbers, vehicle registration numbers and service history, the garage is the data fiduciary for that information. WerkLabs acts as a data processor on the garage's behalf, processing it only to provide the service and under the garage's instructions.</p>
+        <h3>3. Customer Data Entered by Businesses</h3>
+        <p>When a business, such as a garage using WerkBook, records its customers' names, contact numbers, vehicle registration numbers and service history in one of our apps, the business is the data fiduciary for that information. WerkLabs acts as a data processor on the business's behalf, processing it only to provide the service and under the business's instructions.</p>
 
         <h3>4. Purposes and Consent</h3>
-        <p>We process personal data only for specified and lawful purposes, such as creating and managing accounts, providing WerkBook, sending service and billing messages, responding to enquiries, improving our services and meeting legal obligations. We rely on your consent where the DPDP Act requires it, and you may withdraw consent at any time. Withdrawing consent does not affect processing already carried out before withdrawal.</p>
+        <p>We process personal data only for specified and lawful purposes, such as creating and managing accounts, providing our apps, sending service and billing messages, responding to enquiries, improving our services and meeting legal obligations. We rely on your consent where the DPDP Act requires it, and you may withdraw consent at any time. Withdrawing consent does not affect processing already carried out before withdrawal.</p>
 
         <h3>5. Children's Data</h3>
         <p>We do not knowingly process personal data of children, meaning anyone under 18, without verifiable consent from a parent or lawful guardian. We do not track children or show them targeted advertising.</p>
 
         <h3>6. Sharing Your Data</h3>
-        <p>We do not sell personal data. We share it only with service providers who help us run WerkBook, such as hosting, database, messaging and payment providers, and only as needed for those services. We may also disclose data where required by law or a lawful order. Where personal data is transferred outside India, we do so only as permitted by the DPDP Act and any notified restrictions.</p>
+        <p>We do not sell personal data. We share it only with service providers who help us run our website and apps, such as hosting, database, messaging and payment providers, and only as needed for those services. We may also disclose data where required by law or a lawful order. Where personal data is transferred outside India, we do so only as permitted by the DPDP Act and any notified restrictions.</p>
 
         <h3>7. Retention</h3>
         <p>We keep personal data only for as long as needed for the purpose it was collected, or as required by law. When the purpose is complete, we delete or anonymise the data.</p>
