@@ -95,3 +95,41 @@ if (form) {
     }
   });
 }
+
+// "Share Your Idea" modal: opened by any element with data-open-idea.
+const ideaModal = document.getElementById("idea-modal");
+let ideaTrigger = null;
+
+function openIdea(trigger) {
+  if (!ideaModal) return;
+  ideaTrigger = trigger || null;
+  ideaModal.classList.add("open");
+  document.body.style.overflow = "hidden";
+  form.elements.name.focus();
+}
+
+function closeIdea() {
+  if (!ideaModal) return;
+  ideaModal.classList.remove("open");
+  document.body.style.overflow = "";
+  if (ideaTrigger) ideaTrigger.focus();
+}
+
+if (ideaModal) {
+  document.querySelectorAll("[data-open-idea]").forEach((el) => {
+    el.addEventListener("click", (event) => {
+      event.preventDefault();
+      openIdea(el);
+    });
+  });
+  document.getElementById("idea-close").addEventListener("click", closeIdea);
+  ideaModal.addEventListener("click", (event) => {
+    if (event.target === ideaModal) closeIdea();
+  });
+  document.addEventListener("keydown", (event) => {
+    const legalOpen = document.getElementById("legal-modal")?.classList.contains("open");
+    if (event.key === "Escape" && ideaModal.classList.contains("open") && !legalOpen) closeIdea();
+  });
+  // Deep link: /#share-idea opens the form straight away.
+  if (location.hash === "#share-idea") openIdea();
+}
