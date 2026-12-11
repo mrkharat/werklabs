@@ -173,3 +173,36 @@ if (carousel) {
   show(0);
   if (!reduceMotion) timer = setInterval(tick, 3500);
 }
+
+// Mobile menu: the hamburger button opens a full-screen panel of the same links below 860px.
+const header = document.getElementById("hdr");
+const menuBtn = header?.querySelector(".menu-btn");
+const siteNav = document.getElementById("site-nav");
+const mobileQuery = window.matchMedia("(max-width: 860px)");
+
+function setMenu(open) {
+  if (!header || !menuBtn) return;
+  header.classList.toggle("menu-open", open);
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  // The idea modal also locks scrolling; do not unlock it while that modal is open.
+  if (!(ideaModal && ideaModal.classList.contains("open"))) {
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+}
+
+if (menuBtn && siteNav) {
+  menuBtn.addEventListener("click", () => setMenu(!header.classList.contains("menu-open")));
+  siteNav.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setMenu(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && header.classList.contains("menu-open")) {
+      setMenu(false);
+      menuBtn.focus();
+    }
+  });
+  mobileQuery.addEventListener("change", (event) => {
+    if (!event.matches) setMenu(false);
+  });
+}
